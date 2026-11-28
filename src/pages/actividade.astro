@@ -1,0 +1,25 @@
+﻿---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import ActivityCard from "../components/ActivityCard.astro";
+import { activities, linkedIn } from "../data/profile";
+---
+<BaseLayout title="Actividade profissional">
+  <PageIntro title="Actividade profissional" description="Iniciativas de formação e melhoria dos serviços partilhadas no LinkedIn." />
+  <section class="wrap section" aria-labelledby="activity-title">
+    <h2 id="activity-title">Actividades</h2>
+    <div class="filters" role="group" aria-label="Filtrar actividades" data-filters hidden>
+      <button type="button" data-filter="all" aria-pressed="true" aria-controls="activity-list">Todas</button>
+      <button type="button" data-filter="formacao" aria-pressed="false" aria-controls="activity-list">Formação</button>
+      <button type="button" data-filter="qualidade" aria-pressed="false" aria-controls="activity-list">Qualidade dos cuidados</button>
+    </div>
+    <p class="sr-only" role="status" data-status></p>
+    <div class="cards" id="activity-list">
+      {activities.map((activity) => <ActivityCard {...activity} />)}
+    </div>
+    <p class="section-link"><a href={linkedIn}>Consultar publicações no LinkedIn</a></p>
+  </section>
+</BaseLayout>
+<script>
+  import "../scripts/activity-filter";
+</script>

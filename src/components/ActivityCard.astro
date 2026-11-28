@@ -1,0 +1,16 @@
+﻿---
+interface Props {
+  category: string;
+  label: string;
+  title: string;
+  description: string;
+}
+
+const { category, label, title, description } = Astro.props;
+---
+
+<article class="activity-card" data-category={category}>
+  <p class="tag">{label}</p>
+  <h3>{title}</h3>
+  <p>{description}</p>
+</article>

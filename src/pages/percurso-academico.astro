@@ -1,0 +1,20 @@
+﻿---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { education, training } from "../data/cv";
+---
+<BaseLayout title="Percurso académico">
+  <PageIntro title="Percurso académico" description="Formação em enfermagem, prática hospitalar avançada e suporte de vida." />
+  <div class="wrap section academic-grid">
+    {[{ heading: "Formação académica", entries: education }, { heading: "Capacitação profissional", entries: training }].map(({ heading, entries }) => (
+      <section>
+        <h2>{heading}</h2>
+        <ul class="timeline">
+          {entries.map(({ title, institution, period }) => (
+            <li class="academic-entry"><p class="period">{period}</p><h3>{title}</h3><p>{institution}</p></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

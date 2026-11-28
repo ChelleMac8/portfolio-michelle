@@ -1,0 +1,17 @@
+﻿---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { contact } from "../data/cv";
+import { linkedIn } from "../data/profile";
+---
+<BaseLayout title="Contacto">
+  <PageIntro title="Contacto" description="Contacta Evaristo para uma conversa profissional sobre enfermagem, formação ou colaboração." />
+  <section class="wrap section prose">
+    <h2>Canais de contacto</h2>
+    <dl class="facts">
+      <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href={linkedIn}>Perfil de Evaristo Esteira</a></dd></div>
+      <div><dt>Localização</dt><dd>{contact.location}</dd></div>
+    </dl>
+  </section>
+</BaseLayout>

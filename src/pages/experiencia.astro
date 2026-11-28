@@ -1,0 +1,27 @@
+﻿---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { experience } from "../data/cv";
+---
+<BaseLayout title="Experiência profissional">
+  <PageIntro title="Experiência profissional" description="Funções clínicas e de coordenação em Moçambique e Portugal." />
+  <section class="wrap section">
+    <ol class="timeline" aria-label="Funções profissionais">
+      {experience.map((role) => (
+        <li class="entry">
+          <p class="period">{role.period}</p>
+          <div>
+            <h2>{role.title}</h2>
+            <p class="institution">{role.institution}</p>
+            <p>{role.summary}</p>
+            <details>
+              <summary>Ver responsabilidades</summary>
+              <ul>{role.duties.map((duty) => <li>{duty}</li>)}</ul>
+            </details>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="section-link"><a href="/actividade/">Ver actividades de formação e qualidade dos cuidados</a></p>
+  </section>
+</BaseLayout>

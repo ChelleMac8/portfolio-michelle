@@ -1,0 +1,68 @@
+﻿---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { contact, education, experience } from "../data/cv";
+
+const portraits = import.meta.glob<string>("../assets/evaristo.{jpg,jpeg,png,webp,avif}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const portrait = Object.values(portraits)[0];
+---
+<BaseLayout title="Início">
+  <section class="page-intro">
+    <div class="wrap home-intro">
+      <div>
+        <p class="eyebrow">Enfermeiro geral</p>
+        <h1>Evaristo Mário Esteira</h1>
+        <p class="lead">Enfermagem de urgência e reanimação de adultos, com experiência clínica e de liderança em Moçambique e formação hospitalar em Portugal.</p>
+        <div class="actions">
+          <a class="button" href="/experiencia/">Ver experiência</a>
+          <a class="button secondary" href="/contacto/">Entrar em contacto</a>
+        </div>
+      </div>
+      <div class="home-portrait">
+        {portrait ? (
+          <img src={portrait} alt="Retrato de Evaristo Mário Esteira" fetchpriority="high" />
+        ) : (
+          <span>Fotografia profissional</span>
+        )}
+      </div>
+    </div>
+  </section>
+  <section class="wrap section home-about" aria-labelledby="sobre-titulo">
+    <div>
+      <h2 id="sobre-titulo">Quem é Evaristo</h2>
+      <p class="lead">Evaristo Mário Esteira é enfermeiro geral no Hospital Central de Maputo. Trabalha em urgência e reanimação de adultos, coordena equipas e apoia a melhoria da qualidade dos cuidados.</p>
+      <p class="section-link"><a href="/sobre/">Conhecer o perfil</a></p>
+    </div>
+    <aside class="profile-note" aria-label="Cargo actual">
+      <p class="eyebrow">Cargo actual</p>
+      <h3>{experience[0].title}</h3>
+      <p>{experience[0].institution}</p>
+      <p>{contact.location}</p>
+    </aside>
+  </section>
+  <section class="home-career" aria-label="Experiência e percurso académico">
+    <div class="wrap section academic-grid">
+      <section aria-labelledby="experiencia-titulo">
+        <h2 id="experiencia-titulo">Experiência profissional</h2>
+        <ul class="timeline">
+          {experience.slice(0, 3).map(({ title, institution, period }) => (
+            <li class="academic-entry"><p class="period">{period}</p><h3>{title}</h3><p>{institution}</p></li>
+          ))}
+        </ul>
+        <p class="section-link"><a href="/experiencia/">Ver toda a experiência</a></p>
+      </section>
+      <section aria-labelledby="academico-titulo">
+        <h2 id="academico-titulo">Percurso académico</h2>
+        <ul class="timeline">
+          {education.map(({ title, institution, period }) => (
+            <li class="academic-entry"><p class="period">{period}</p><h3>{title}</h3><p>{institution}</p></li>
+          ))}
+        </ul>
+        <p class="section-link"><a href="/percurso-academico/">Ver formação e capacitação</a></p>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

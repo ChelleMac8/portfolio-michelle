@@ -1,0 +1,43 @@
+﻿---
+import "../styles/global.css";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteNav from "../components/SiteNav.astro";
+import { contact } from "../data/cv";
+import { linkedIn } from "../data/profile";
+
+interface Props { title: string; description?: string }
+const { title, description = "Portefólio profissional de Evaristo Mário Esteira, enfermeiro geral em Maputo." } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-MZ">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f0f6ff" />
+    <title>{title} | Evaristo Mário Esteira</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+    <SiteHeader />
+    <main id="conteudo" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer">
+        <div>
+          <p class="footer-heading">Evaristo Mário Esteira</p>
+          <p>Enfermeiro geral</p>
+          <p>{contact.location}</p>
+        </div>
+        <div>
+          <p class="footer-heading">Contacto profissional</p>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <a href={linkedIn}>LinkedIn</a>
+        </div>
+        <div>
+          <p class="footer-heading">Links rápidos</p>
+          <SiteNav label="Navegação do rodapé" />
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
