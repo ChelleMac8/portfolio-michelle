@@ -4,6 +4,38 @@ import SiteNav from "./SiteNav.astro";
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/">Evaristo Mário Esteira</a>
-    <SiteNav label="Navegação principal" />
+    <button class="menu-toggle" type="button" aria-controls="header-navigation" aria-expanded="false" aria-label="Abrir menu" hidden>
+      <span aria-hidden="true">☰</span>
+    </button>
+    <div class="header-navigation" id="header-navigation">
+      <SiteNav label="Navegação principal" />
+    </div>
+    <a class="button header-download" href="/CV-Evaristo-Esteira.docx" download>
+      Descarregar CV <span aria-hidden="true">↓</span>
+    </a>
   </div>
 </header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const navigation = document.querySelector<HTMLElement>("#header-navigation");
+
+  if (toggle && navigation) {
+    const mobile = window.matchMedia("(max-width: 54rem)");
+    const setMenu = (open: boolean) => {
+      toggle.hidden = !mobile.matches;
+      navigation.hidden = mobile.matches && !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    };
+
+    setMenu(false);
+    mobile.addEventListener("change", () => setMenu(false));
+    toggle.addEventListener("click", () => setMenu(navigation.hasAttribute("hidden")));
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !mobile.matches || navigation.hidden) return;
+      setMenu(false);
+      toggle.focus();
+    });
+  }
+</script>

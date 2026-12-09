@@ -1,6 +1,6 @@
-﻿---
+---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { contact, education, experience } from "../data/cv";
+import { contact, experience } from "../data/cv";
 
 const portraits = import.meta.glob<string>("../assets/evaristo.{jpg,jpeg,png,webp,avif}", {
   eager: true,
@@ -8,61 +8,180 @@ const portraits = import.meta.glob<string>("../assets/evaristo.{jpg,jpeg,png,web
   import: "default",
 });
 const portrait = Object.values(portraits)[0];
+const portraitRoles = [
+  { start: "2022-02", label: "Cuidados perioperatórios" },
+  { start: "2022-12", label: "Urgência e reanimação" },
+  { start: "2025-03", label: "Cuidados intensivos" },
+  { start: "2022-06", label: "Vigilância epidemiológica" },
+  { start: "2026-01", label: "Liderança de equipas" },
+];
+const milestones = [
+  { date: "2021-12", label: "Dez 2021", title: "Curso de Enfermagem", kind: "formation", height: "34%" },
+  { date: "2022-02", label: "Fev 2022", title: "Enfermagem em Urologia", kind: "experience", height: "60%" },
+  { date: "2022-06", label: "Jun 2022", title: "Vigilância respiratória", kind: "experience", height: "44%" },
+  { date: "2022-12", label: "Dez 2022", title: "Urgência de adultos", kind: "experience", height: "62%" },
+  { date: "2025-03", label: "Mar 2025", title: "Estágio em Portugal", kind: "experience", height: "43%" },
+  { date: "2025-05", label: "Mai 2025", title: "Suporte básico e avançado de vida", kind: "formation", height: "65%" },
+  { date: "2026-01", label: "Jan 2026", title: "Chefe adjunto de Urgência", kind: "experience", height: "74%" },
+  { date: "2026-11", label: "Nov 2026", title: "Pós-graduação hospitalar", kind: "formation", height: "49%" },
+  { date: "2026-12", label: "Dez 2026", title: "Liderança e gestão de pessoas", kind: "formation", height: "56%" },
+  { date: "2026-12", label: "Dez 2026", title: "Segurança do doente", kind: "formation", height: "43%" },
+];
+const slides = [milestones.slice(0, 4), milestones.slice(4, 8), milestones.slice(8)];
+
+const metrics = [
+  { value: "Desde 2022", label: "Urgência e reanimação de adultos" },
+  { value: "30+", label: "Profissionais em equipas coordenadas" },
+  { value: "1", label: "Pós-graduação em prática hospitalar" },
+  { value: "2", label: "Formações em suporte de vida" },
+];
 ---
 <BaseLayout title="Início">
-  <section class="page-intro">
+  <section class="home-cover" aria-labelledby="nome">
     <div class="wrap home-intro">
-      <div>
+      <div class="portrait-path">
+        <div class="home-portrait">
+          <img src={portrait ?? "/enfermagem.jpg"} alt={portrait ? "Retrato de Evaristo Mário Esteira" : "Estetoscópio sobre uniforme de enfermagem azul"} fetchpriority="high" />
+        </div>
+        <ul class="portrait-roles" aria-label="Competências em destaque">
+          {portraitRoles.map(({ start, label }) => (
+            <li><a href={`/percurso/#experiencia-${start}`}>{label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="home-copy">
         <p class="eyebrow">Enfermeiro geral</p>
-        <h1>Evaristo Mário Esteira</h1>
+        <h1 id="nome">Evaristo Mário Esteira</h1>
         <p class="lead">Enfermagem de urgência e reanimação de adultos, com experiência clínica e de liderança em Moçambique e formação hospitalar em Portugal.</p>
         <div class="actions">
           <a class="button" href="/experiencia/">Ver experiência</a>
           <a class="button secondary" href="/contacto/">Entrar em contacto</a>
         </div>
       </div>
-      <div class="home-portrait">
+    </div>
+  </section>
+  <nav class="wrap home-shortcuts" aria-label="Explorar o portefólio">
+    <a href="/experiencia/">Experiência profissional</a>
+    <a href="/percurso-academico/">Percurso académico</a>
+    <a href="/actividade/">Actividades</a>
+  </nav>
+  <section class="wrap section home-profile" aria-labelledby="sobre-titulo" data-reveal>
+    <div class="home-about">
+      <div class="about-person">
         {portrait ? (
-          <img src={portrait} alt="Retrato de Evaristo Mário Esteira" fetchpriority="high" />
+          <img class="about-avatar" src={portrait} alt="Retrato de Evaristo Mário Esteira" width="112" height="112" loading="lazy" />
         ) : (
-          <span>Fotografia profissional</span>
+          <span class="about-avatar" aria-hidden="true">EME</span>
         )}
+        <div>
+          <h2 id="sobre-titulo">Quem é Evaristo</h2>
+          <p class="lead">Evaristo Mário Esteira é enfermeiro geral no Hospital Central de Maputo. Trabalha em urgência e reanimação de adultos, coordena equipas e apoia a melhoria da qualidade dos cuidados.</p>
+          <p class="section-link"><a class="profile-link" href="/sobre/">Conhecer o perfil <span aria-hidden="true">→</span></a></p>
+        </div>
       </div>
+      <aside class="profile-note" aria-label="Cargo actual">
+        <p class="eyebrow">Cargo actual</p>
+        <h3>{experience[0].title}</h3>
+        <p>{experience[0].institution}</p>
+        <p>{contact.location}</p>
+      </aside>
+    </div>
+    <dl class="home-metrics">
+      {metrics.map(({ value, label }) => (
+        <div><dt>{label}</dt><dd>{value}</dd></div>
+      ))}
+    </dl>
+  </section>
+
+  <div class="home-motto" data-reveal>
+    <div class="wrap">
+      <p>Decidir sob pressão, cuidar com segurança.</p>
+    </div>
+  </div>
+
+  <section class="home-career" aria-labelledby="percurso-titulo">
+    <div class="wrap section">
+      <h2 id="percurso-titulo" data-reveal>Percurso profissional e académico</h2>
+      <div class="career-carousel" data-reveal>
+        <div class="career-controls" hidden>
+          <button type="button" data-career-prev aria-controls="career-slides" aria-label="Marcos anteriores" disabled>←</button>
+          <span data-career-position aria-live="polite">1 de {slides.length}</span>
+          <button type="button" data-career-next aria-controls="career-slides" aria-label="Marcos seguintes">→</button>
+        </div>
+        <div class="career-slides" id="career-slides" role="region" aria-label="Marcos em ordem cronológica" tabindex="0">
+          {slides.map((slide, index) => (
+            <ol class="career-chart" aria-label={`Quadro ${index + 1} de ${slides.length}`}>
+              {slide.map(({ date, label, title, kind, height }) => (
+                <li class:list={["career-peak", kind]} style={`--peak-height: ${height}`}>
+                  <div class="career-peak-label">
+                    <time datetime={date}>{label}</time>
+                    <strong>{title}</strong>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          ))}
+        </div>
+      </div>
+      <p class="section-link"><a class="button" href="/percurso/">Ver percurso completo</a></p>
     </div>
   </section>
-  <section class="wrap section home-about" aria-labelledby="sobre-titulo">
-    <div>
-      <h2 id="sobre-titulo">Quem é Evaristo</h2>
-      <p class="lead">Evaristo Mário Esteira é enfermeiro geral no Hospital Central de Maputo. Trabalha em urgência e reanimação de adultos, coordena equipas e apoia a melhoria da qualidade dos cuidados.</p>
-      <p class="section-link"><a href="/sobre/">Conhecer o perfil</a></p>
-    </div>
-    <aside class="profile-note" aria-label="Cargo actual">
-      <p class="eyebrow">Cargo actual</p>
-      <h3>{experience[0].title}</h3>
-      <p>{experience[0].institution}</p>
-      <p>{contact.location}</p>
-    </aside>
-  </section>
-  <section class="home-career" aria-label="Experiência e percurso académico">
-    <div class="wrap section academic-grid">
-      <section aria-labelledby="experiencia-titulo">
-        <h2 id="experiencia-titulo">Experiência profissional</h2>
-        <ul class="timeline">
-          {experience.slice(0, 3).map(({ title, institution, period }) => (
-            <li class="academic-entry"><p class="period">{period}</p><h3>{title}</h3><p>{institution}</p></li>
-          ))}
-        </ul>
-        <p class="section-link"><a href="/experiencia/">Ver toda a experiência</a></p>
-      </section>
-      <section aria-labelledby="academico-titulo">
-        <h2 id="academico-titulo">Percurso académico</h2>
-        <ul class="timeline">
-          {education.map(({ title, institution, period }) => (
-            <li class="academic-entry"><p class="period">{period}</p><h3>{title}</h3><p>{institution}</p></li>
-          ))}
-        </ul>
-        <p class="section-link"><a href="/percurso-academico/">Ver formação e capacitação</a></p>
-      </section>
+
+  <section class="wrap section home-contact" aria-labelledby="contacto-titulo" data-reveal>
+    <h2 id="contacto-titulo">Contacto profissional</h2>
+    <div class="actions">
+      <a class="button" href="/contacto/">Contactar</a>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const track = document.querySelector<HTMLElement>(".career-slides");
+  const controls = document.querySelector<HTMLElement>(".career-controls");
+  const previous = document.querySelector<HTMLButtonElement>("[data-career-prev]");
+  const next = document.querySelector<HTMLButtonElement>("[data-career-next]");
+  const position = document.querySelector<HTMLElement>("[data-career-position]");
+
+  if (track && controls && previous && next && position) {
+    const total = track.children.length;
+    const currentSlide = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (step: number) => {
+      const index = Math.max(0, Math.min(total - 1, currentSlide() + step));
+      track.scrollTo({ left: index * track.clientWidth });
+    };
+    const sync = () => {
+      const index = currentSlide();
+      previous.disabled = index === 0;
+      next.disabled = index === total - 1;
+      const label = `${index + 1} de ${total}`;
+      if (position.textContent !== label) position.textContent = label;
+    };
+
+    previous.addEventListener("click", () => go(-1));
+    next.addEventListener("click", () => go(1));
+    track.addEventListener("scroll", sync, { passive: true });
+    track.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      go(event.key === "ArrowRight" ? 1 : -1);
+    });
+    controls.hidden = false;
+    sync();
+  }
+
+  if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.remove("reveal-pending");
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.08 });
+
+    for (const block of document.querySelectorAll("[data-reveal]")) {
+      if (block.getBoundingClientRect().top < window.innerHeight) continue;
+      block.classList.add("reveal-pending");
+      observer.observe(block);
+    }
+  }
+</script>

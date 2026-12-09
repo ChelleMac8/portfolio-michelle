@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { education, experience, training } from "../data/cv";
+
+const career = [
+  ...experience.map((item) => ({ ...item, kind: "experience" as const })),
+  ...[...education, ...training].map((item) => ({ ...item, kind: "formation" as const })),
+].sort((a, b) => b.start.localeCompare(a.start));
+---
+<BaseLayout title="Percurso completo">
+  <PageIntro title="Percurso completo" description="Experiência profissional, percurso académico e formação de Evaristo Mário Esteira." />
+  <section class="wrap section" aria-label="Experiência e formação">
+    <ol class="timeline">
+      {career.map((item) => (
+        <li class:list={["entry", item.kind]} id={item.kind === "experience" ? `experiencia-${item.start}` : undefined}>
+          <div>
+            <p class="eyebrow">{item.kind === "experience" ? "Experiência" : "Formação"}</p>
+            <p class="period">{item.period}</p>
+          </div>
+          <div>
+            <h2>{item.title}</h2>
+            <p class="institution">{item.institution}</p>
+            {item.kind === "experience" && (
+              <>
+                <p>{item.summary}</p>
+                <ul class="tags" aria-label="Competências">
+                  {item.skills.map((skill) => <li>{skill}</li>)}
+                </ul>
+                <details>
+                  <summary>Ver responsabilidades</summary>
+                  <ul>{item.duties.map((duty) => <li>{duty}</li>)}</ul>
+                </details>
+              </>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="section-link"><a href="/actividade/">Ver actividades</a></p>
+  </section>
+</BaseLayout>
