@@ -2,22 +2,29 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
 import { experience } from "../data/cv";
+
+const roles = [...experience].sort((a, b) => b.start.localeCompare(a.start));
 ---
 <BaseLayout title="Experiência profissional">
   <PageIntro title="Experiência profissional" description="Funções clínicas e de coordenação em Moçambique e Portugal." />
   <section class="wrap section">
-    <ol class="timeline" aria-label="Funções profissionais">
-      {experience.map((role) => (
-        <li class="entry">
-          <p class="period">{role.period}</p>
-          <div>
-            <h2>{role.title}</h2>
+    <ol class="experience-timeline" aria-label="Funções profissionais, da mais recente à mais antiga">
+      {roles.map((role) => (
+        <li class="entry" id={`experiencia-${role.start}`}>
+          <div class="timeline-date">
+            <time datetime={role.start}>{role.period}</time>
+          </div>
+          <div class="timeline-content">
             <p class="institution">{role.institution}</p>
+            <h2>{role.title}</h2>
             <p>{role.summary}</p>
-            <details>
-              <summary>Ver responsabilidades</summary>
-              <ul>{role.duties.map((duty) => <li>{duty}</li>)}</ul>
-            </details>
+            <ul class="duties" aria-label="Responsabilidades">
+              {role.duties.map((duty) => <li>{duty}</li>)}
+            </ul>
+            <h3>Competências</h3>
+            <ul class="skills">
+              {role.skills.map((skill) => <li>{skill}</li>)}
+            </ul>
           </div>
         </li>
       ))}
@@ -25,3 +32,39 @@ import { experience } from "../data/cv";
     <p class="section-link"><a href="/actividade/">Ver actividades de formação e qualidade dos cuidados</a></p>
   </section>
 </BaseLayout>
+
+<style>
+  :global(body:has(.experience-timeline) :is(.page-intro, .header-inner, .copyright)) { border: 0; }
+  .experience-timeline { margin: 0; padding: 0; list-style: none; }
+  .entry {
+    position: relative;
+    grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+    gap: .65rem clamp(1.25rem, 4vw, 3rem);
+    padding: 0 0 clamp(1.75rem, 5vw, 3.5rem) 1.25rem;
+    border: 0;
+    scroll-margin-top: 1rem;
+  }
+  .entry::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 1.1rem;
+    inset-inline-start: 0;
+    width: .65rem;
+    height: .65rem;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .timeline-date { padding-block: .85rem; color: var(--ink); font-weight: 700; }
+  .timeline-content { padding-block: .75rem 0; }
+  .timeline-content h2 { margin-bottom: .65rem; color: var(--text); }
+  .timeline-content .institution { margin-block: 0 .4rem; color: var(--ink); font-size: 1.12rem; font-weight: 700; }
+  .duties { margin-block: .7rem 0; padding-inline-start: 1.25rem; }
+  .duties li + li { margin-top: .35rem; }
+  .timeline-content h3 { margin-top: .9rem; color: var(--text); }
+  .skills { display: flex; flex-wrap: wrap; gap: .45rem; margin: .45rem 0 0; padding: 0; list-style: none; }
+  .skills li { padding: .2rem .55rem; border-radius: .45rem; background: #e7e7ee; }
+  @media (max-width: 46rem) {
+    .entry { grid-template-columns: minmax(0, 1fr); }
+    .timeline-date { padding-block: .75rem 0; }
+  }
+</style>

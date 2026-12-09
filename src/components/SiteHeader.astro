@@ -1,41 +1,49 @@
-﻿---
+---
 import SiteNav from "./SiteNav.astro";
+import { contact } from "../data/cv";
 ---
 <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="/">Evaristo Mário Esteira</a>
-    <button class="menu-toggle" type="button" aria-controls="header-navigation" aria-expanded="false" aria-label="Abrir menu" hidden>
-      <span aria-hidden="true">☰</span>
-    </button>
-    <div class="header-navigation" id="header-navigation">
-      <SiteNav label="Navegação principal" />
+  <div class="resource-bar">
+    <div class="wrap resources">
+      <a class="email-link" href={`mailto:${contact.email}`}>
+        <img src="/evaristo.png" alt="" width="24" height="24" />
+        <span>{contact.email}</span>
+      </a>
+      <div class="documents">
+        <a href="/CV-Evaristo-Esteira.docx" download>CV (Word)</a>
+        <a href="/Portfolio-Evaristo-Esteira.pdf">Portfólio (PDF)</a>
+      </div>
     </div>
-    <a class="button header-download" href="/CV-Evaristo-Esteira.docx" download>
-      Descarregar CV <span aria-hidden="true">↓</span>
-    </a>
+  </div>
+  <div class="wrap header-inner">
+    <SiteNav label="Navegação principal" />
   </div>
 </header>
 
-<script>
-  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
-  const navigation = document.querySelector<HTMLElement>("#header-navigation");
-
-  if (toggle && navigation) {
-    const mobile = window.matchMedia("(max-width: 54rem)");
-    const setMenu = (open: boolean) => {
-      toggle.hidden = !mobile.matches;
-      navigation.hidden = mobile.matches && !open;
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-    };
-
-    setMenu(false);
-    mobile.addEventListener("change", () => setMenu(false));
-    toggle.addEventListener("click", () => setMenu(navigation.hasAttribute("hidden")));
-    document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape" || !mobile.matches || navigation.hidden) return;
-      setMenu(false);
-      toggle.focus();
-    });
+<style>
+  .site-header { background: transparent; border-bottom: 0; }
+  .site-header :global(a) { color: #000; text-decoration: none; }
+  .site-header :global(a:hover) { color: var(--ink); text-decoration: none; }
+  .site-header :global(a[aria-current="page"]) { text-decoration: none; }
+  .resource-bar { background: var(--pale); }
+  .resources, .documents { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; }
+  .resources { justify-content: space-between; padding-block: .65rem; font-size: .875rem; }
+  .resources a { overflow-wrap: anywhere; }
+  .email-link { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; }
+  .email-link img { flex: none; border-radius: 50%; object-fit: cover; object-position: center 25%; }
+  .header-inner {
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    justify-content: center;
+    margin-block: .85rem;
+    padding: .5rem clamp(.75rem, 3vw, 1.6rem);
+    border: 1px solid var(--ink);
+    border-radius: 1.5rem;
+    background: var(--ink);
+    box-shadow: 0 0 .65rem rgb(0 0 0 / .1);
   }
-</script>
+  .header-inner :global(a),
+  .header-inner :global(a[aria-current="page"]) { color: #fff; }
+  .header-inner :global(a:hover) { color: #c5ceff; }
+  .header-inner :global(a:focus-visible) { outline-color: #fff; }
+</style>

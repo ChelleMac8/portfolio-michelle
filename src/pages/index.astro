@@ -1,187 +1,341 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { contact, experience } from "../data/cv";
+import { linkedIn } from "../data/profile";
 
-const portraits = import.meta.glob<string>("../assets/evaristo.{jpg,jpeg,png,webp,avif}", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
-const portrait = Object.values(portraits)[0];
-const portraitRoles = [
-  { start: "2022-02", label: "Cuidados perioperatórios" },
-  { start: "2022-12", label: "Urgência e reanimação" },
-  { start: "2025-03", label: "Cuidados intensivos" },
-  { start: "2022-06", label: "Vigilância epidemiológica" },
-  { start: "2026-01", label: "Liderança de equipas" },
+const highlights = [
+  {
+    name: "Hospital Central de Maputo",
+    image: "/hospital-central-maputo.jpg",
+    role: experience[0].title,
+    period: experience[0].period,
+    start: experience[0].start,
+    description: "Coordena equipas na urgência de adultos, acompanha a qualidade dos cuidados e apoia a formação contínua e a implementação de protocolos.",
+  },
+  {
+    name: "Instituto Nacional de Saúde",
+    image: "/instituto-nacional-saude.jpg",
+    role: "Vigilância de doenças respiratórias",
+    period: experience[3].period,
+    start: experience[3].start,
+    description: "No posto sentinela de Mavalane, participou no projecto Pan Respiratory Disease Surveillance, identificando participantes, apoiando a recolha de amostras e registando dados no AfyaData.",
+  },
+  {
+    name: "Hospital da Senhora da Oliveira",
+    image: "/hospital-senhora-oliveira.jpg",
+    role: experience[2].title,
+    period: experience[2].period,
+    start: experience[2].start,
+    description: "Durante o estágio em Guimarães, participou na triagem e nos cuidados a doentes críticos nos serviços de Urgência e Medicina Intensiva.",
+  },
 ];
-const milestones = [
-  { date: "2021-12", label: "Dez 2021", title: "Curso de Enfermagem", kind: "formation", height: "34%" },
-  { date: "2022-02", label: "Fev 2022", title: "Enfermagem em Urologia", kind: "experience", height: "60%" },
-  { date: "2022-06", label: "Jun 2022", title: "Vigilância respiratória", kind: "experience", height: "44%" },
-  { date: "2022-12", label: "Dez 2022", title: "Urgência de adultos", kind: "experience", height: "62%" },
-  { date: "2025-03", label: "Mar 2025", title: "Estágio em Portugal", kind: "experience", height: "43%" },
-  { date: "2025-05", label: "Mai 2025", title: "Suporte básico e avançado de vida", kind: "formation", height: "65%" },
-  { date: "2026-01", label: "Jan 2026", title: "Chefe adjunto de Urgência", kind: "experience", height: "74%" },
-  { date: "2026-11", label: "Nov 2026", title: "Pós-graduação hospitalar", kind: "formation", height: "49%" },
-  { date: "2026-12", label: "Dez 2026", title: "Liderança e gestão de pessoas", kind: "formation", height: "56%" },
-  { date: "2026-12", label: "Dez 2026", title: "Segurança do doente", kind: "formation", height: "43%" },
-];
-const slides = [milestones.slice(0, 4), milestones.slice(4, 8), milestones.slice(8)];
 
-const metrics = [
-  { value: "Desde 2022", label: "Urgência e reanimação de adultos" },
-  { value: "30+", label: "Profissionais em equipas coordenadas" },
-  { value: "1", label: "Pós-graduação em prática hospitalar" },
-  { value: "2", label: "Formações em suporte de vida" },
-];
 ---
 <BaseLayout title="Início">
-  <section class="home-cover" aria-labelledby="nome">
-    <div class="wrap home-intro">
-      <div class="portrait-path">
-        <div class="home-portrait">
-          <img src={portrait ?? "/enfermagem.jpg"} alt={portrait ? "Retrato de Evaristo Mário Esteira" : "Estetoscópio sobre uniforme de enfermagem azul"} fetchpriority="high" />
-        </div>
-        <ul class="portrait-roles" aria-label="Competências em destaque">
-          {portraitRoles.map(({ start, label }) => (
-            <li><a href={`/percurso/#experiencia-${start}`}>{label}</a></li>
-          ))}
-        </ul>
-      </div>
-      <div class="home-copy">
-        <p class="eyebrow">Enfermeiro geral</p>
-        <h1 id="nome">Evaristo Mário Esteira</h1>
-        <p class="lead">Enfermagem de urgência e reanimação de adultos, com experiência clínica e de liderança em Moçambique e formação hospitalar em Portugal.</p>
-        <div class="actions">
-          <a class="button" href="/experiencia/">Ver experiência</a>
-          <a class="button secondary" href="/contacto/">Entrar em contacto</a>
-        </div>
-      </div>
-    </div>
+  <section class="wrap profile-hero" aria-labelledby="perfil">
+    <h1 id="perfil">
+      <span class="profile-name">Evaristo Mário Esteira,</span>
+      <span class="profile-role">Enfermeiro de urgência e reanimação</span>
+    </h1>
+    <img src="/evaristo.png" alt="Retrato de Evaristo Mário Esteira" width="800" height="800" fetchpriority="high" />
   </section>
-  <nav class="wrap home-shortcuts" aria-label="Explorar o portefólio">
-    <a href="/experiencia/">Experiência profissional</a>
-    <a href="/percurso-academico/">Percurso académico</a>
-    <a href="/actividade/">Actividades</a>
-  </nav>
-  <section class="wrap section home-profile" aria-labelledby="sobre-titulo" data-reveal>
-    <div class="home-about">
-      <div class="about-person">
-        {portrait ? (
-          <img class="about-avatar" src={portrait} alt="Retrato de Evaristo Mário Esteira" width="112" height="112" loading="lazy" />
-        ) : (
-          <span class="about-avatar" aria-hidden="true">EME</span>
-        )}
-        <div>
-          <h2 id="sobre-titulo">Quem é Evaristo</h2>
-          <p class="lead">Evaristo Mário Esteira é enfermeiro geral no Hospital Central de Maputo. Trabalha em urgência e reanimação de adultos, coordena equipas e apoia a melhoria da qualidade dos cuidados.</p>
-          <p class="section-link"><a class="profile-link" href="/sobre/">Conhecer o perfil <span aria-hidden="true">→</span></a></p>
-        </div>
-      </div>
-      <aside class="profile-note" aria-label="Cargo actual">
-        <p class="eyebrow">Cargo actual</p>
-        <h3>{experience[0].title}</h3>
-        <p>{experience[0].institution}</p>
-        <p>{contact.location}</p>
-      </aside>
-    </div>
-    <dl class="home-metrics">
-      {metrics.map(({ value, label }) => (
-        <div><dt>{label}</dt><dd>{value}</dd></div>
+
+  <section class="wrap work" id="projects-section" aria-labelledby="trabalho">
+    <h2 id="trabalho">Trabalho em destaque</h2>
+    <ul class="work-grid">
+      {highlights.map(({ name, image, role, period, description, start }, index) => (
+        <li class="work-card">
+            <button class="work-front" type="button" aria-controls={`work-description-${index}`} aria-expanded="false">
+              <img src={image} alt="" loading="lazy" />
+              <span>{name}</span>
+            </button>
+            <div class="work-back" id={`work-description-${index}`}>
+              <p class="work-period">{period}</p>
+              <h3>{role}</h3>
+              <p>{description}</p>
+              <div class="work-actions">
+                <a href={`/experiencia/#experiencia-${start}`} aria-label={`Ver detalhes: ${name}`}>Ver detalhes</a>
+                <button type="button" class="work-close">Voltar</button>
+              </div>
+            </div>
+        </li>
       ))}
-    </dl>
+    </ul>
   </section>
 
-  <div class="home-motto" data-reveal>
-    <div class="wrap">
-      <p>Decidir sob pressão, cuidar com segurança.</p>
-    </div>
-  </div>
-
-  <section class="home-career" aria-labelledby="percurso-titulo">
-    <div class="wrap section">
-      <h2 id="percurso-titulo" data-reveal>Percurso profissional e académico</h2>
-      <div class="career-carousel" data-reveal>
-        <div class="career-controls" hidden>
-          <button type="button" data-career-prev aria-controls="career-slides" aria-label="Marcos anteriores" disabled>←</button>
-          <span data-career-position aria-live="polite">1 de {slides.length}</span>
-          <button type="button" data-career-next aria-controls="career-slides" aria-label="Marcos seguintes">→</button>
-        </div>
-        <div class="career-slides" id="career-slides" role="region" aria-label="Marcos em ordem cronológica" tabindex="0">
-          {slides.map((slide, index) => (
-            <ol class="career-chart" aria-label={`Quadro ${index + 1} de ${slides.length}`}>
-              {slide.map(({ date, label, title, kind, height }) => (
-                <li class:list={["career-peak", kind]} style={`--peak-height: ${height}`}>
-                  <div class="career-peak-label">
-                    <time datetime={date}>{label}</time>
-                    <strong>{title}</strong>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          ))}
-        </div>
-      </div>
-      <p class="section-link"><a class="button" href="/percurso/">Ver percurso completo</a></p>
-    </div>
+  <section class="wrap recommendations" aria-labelledby="recommendations-title">
+    <h2 id="recommendations-title">O que dizem sobre o meu trabalho</h2>
+    <ul class="recommendations-grid" id="recommendations-track" tabindex="0" aria-label="Depoimentos" lang="pt">
+      <li>
+        <figure>
+          <blockquote>“Super recomendo, o teu profissionalismo serve como catalizador para muitos.”</blockquote>
+          <figcaption>Ana Sitoe</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <blockquote>“Bom trabalhador em equipe. […] Motivado. […] Com vontade de aprender.”</blockquote>
+          <figcaption>Angelo Benhane</figcaption>
+        </figure>
+      </li>
+    </ul>
+    <p><a href={linkedIn}>Ler as recomendações no LinkedIn</a></p>
   </section>
 
-  <section class="wrap section home-contact" aria-labelledby="contacto-titulo" data-reveal>
-    <h2 id="contacto-titulo">Contacto profissional</h2>
-    <div class="actions">
-      <a class="button" href="/contacto/">Contactar</a>
+  <section class="contact-panel" id="contactos" aria-labelledby="contact-title">
+    <div class="wrap contact-content">
+      <h2 id="contact-title">Entre em contacto</h2>
+      <form class="contact-form" data-recipient={contact.email} hidden>
+        <label for="contact-name">Nome</label>
+        <input id="contact-name" name="name" autocomplete="name" required />
+        <label for="contact-email">Endereço de email</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" required />
+        <label for="contact-message">Mensagem</label>
+        <textarea id="contact-message" name="message" rows="5" required></textarea>
+        <button class="button" type="submit">Enviar</button>
+      </form>
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  const track = document.querySelector<HTMLElement>(".career-slides");
-  const controls = document.querySelector<HTMLElement>(".career-controls");
-  const previous = document.querySelector<HTMLButtonElement>("[data-career-prev]");
-  const next = document.querySelector<HTMLButtonElement>("[data-career-next]");
-  const position = document.querySelector<HTMLElement>("[data-career-position]");
-
-  if (track && controls && previous && next && position) {
-    const total = track.children.length;
-    const currentSlide = () => Math.round(track.scrollLeft / track.clientWidth);
-    const go = (step: number) => {
-      const index = Math.max(0, Math.min(total - 1, currentSlide() + step));
-      track.scrollTo({ left: index * track.clientWidth });
-    };
-    const sync = () => {
-      const index = currentSlide();
-      previous.disabled = index === 0;
-      next.disabled = index === total - 1;
-      const label = `${index + 1} de ${total}`;
-      if (position.textContent !== label) position.textContent = label;
-    };
-
-    previous.addEventListener("click", () => go(-1));
-    next.addEventListener("click", () => go(1));
-    track.addEventListener("scroll", sync, { passive: true });
-    track.addEventListener("keydown", (event) => {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      event.preventDefault();
-      go(event.key === "ArrowRight" ? 1 : -1);
-    });
-    controls.hidden = false;
-    sync();
-  }
-
   if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    const observer = new IntersectionObserver((entries) => {
+    const reveal = new IntersectionObserver((entries) => {
+      let delay = 0;
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
+        if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue;
+        entry.target.style.setProperty("--reveal-delay", `${delay}ms`);
         entry.target.classList.remove("reveal-pending");
-        observer.unobserve(entry.target);
+        reveal.unobserve(entry.target);
+        delay = Math.min(delay + 70, 280);
       }
-    }, { threshold: 0.08 });
+    }, { threshold: .12 });
 
-    for (const block of document.querySelectorAll("[data-reveal]")) {
-      if (block.getBoundingClientRect().top < window.innerHeight) continue;
-      block.classList.add("reveal-pending");
-      observer.observe(block);
+    const elements = document.querySelectorAll([
+      ".profile-name", ".profile-role", ".profile-hero img",
+      ".work h2", ".work-card", ".work-front img", ".work-front span",
+      ".recommendations > h2", ".recommendations-grid", ".recommendations > p",
+      ".contact-content h2", ".contact-form > *",
+    ].join(", "));
+    for (const element of elements) {
+      element.classList.add("reveal-item", "reveal-pending");
+      reveal.observe(element);
     }
   }
+
+  const contactForm = document.querySelector<HTMLFormElement>(".contact-form");
+  const recipient = contactForm?.dataset.recipient;
+  if (contactForm && recipient) {
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const fields = new FormData(contactForm);
+      const name = String(fields.get("name")).trim();
+      const email = String(fields.get("email")).trim();
+      const message = String(fields.get("message")).trim();
+      const subject = encodeURIComponent("Contacto pelo site");
+      const body = encodeURIComponent(`${message}\r\n\r\n${name}\r\n${email}`);
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    });
+    contactForm.hidden = false;
+  }
+
+  const track = document.querySelector<HTMLElement>("#recommendations-track");
+  if (track) {
+    const total = track.children.length;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (total > 1) {
+      window.setInterval(() => {
+        if (document.hidden || reducedMotion.matches || track.matches(":hover, :focus-within")) return;
+        const width = track.clientWidth;
+        if (!width) return;
+        const next = (Math.round(track.scrollLeft / width) + 1) % total;
+        track.scrollTo({ left: next * width });
+      }, 7000);
+    }
+  }
+
+  for (const card of document.querySelectorAll(".work-card")) {
+    const front = card.querySelector<HTMLButtonElement>(".work-front");
+    const close = card.querySelector<HTMLButtonElement>(".work-close");
+    const details = card.querySelector<HTMLAnchorElement>(".work-actions a");
+    if (!front || !close || !details) continue;
+
+    front.addEventListener("click", () => {
+      front.setAttribute("aria-expanded", "true");
+      details.focus();
+    });
+    const closeCard = () => {
+      front.setAttribute("aria-expanded", "false");
+      front.focus();
+    };
+    close.addEventListener("click", closeCard);
+    card.addEventListener("keydown", (event) => {
+      if (event instanceof KeyboardEvent && event.key === "Escape") closeCard();
+    });
+  }
 </script>
+
+<style>
+  .profile-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    padding-block: clamp(2rem, 6vw, 4rem);
+    text-align: center;
+  }
+  .profile-hero h1 { color: #000; font-size: clamp(2.15rem, 4.3vw, 3.5rem); line-height: 1.15; }
+  .profile-name, .work h2 { color: var(--ink); }
+  .profile-name { display: inline-block; }
+  @supports (background-clip: text) {
+    .profile-name, .work h2 {
+      background: linear-gradient(105deg, #10164a, var(--ink) 60%, #2856cc);
+      background-clip: text;
+      color: transparent;
+    }
+  }
+  @media (forced-colors: active) {
+    .profile-name, .work h2 { color: CanvasText; }
+  }
+  .profile-role {
+    display: block;
+    margin-top: .35rem;
+    font-size: clamp(1.3rem, 2.8vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -.025em;
+  }
+  .profile-hero img {
+    width: min(clamp(17rem, 38vw, 27rem), 100%);
+    height: auto;
+    mask-image:
+      linear-gradient(to right, transparent, black 12%, black 88%, transparent),
+      linear-gradient(to bottom, transparent, black 10%, black 83%, transparent);
+    mask-composite: intersect;
+  }
+  .work { padding-block: clamp(2.25rem, 5vw, 4rem); }
+  .work h2 { width: fit-content; margin-inline: auto; font-size: clamp(1.85rem, 4vw, 3rem); text-align: center; }
+  .recommendations { padding-block: clamp(2rem, 5vw, 3.5rem); }
+  .recommendations > h2 { max-width: 25ch; margin-inline: auto; color: #000; font-size: clamp(1.85rem, 4vw, 3rem); text-align: center; }
+  .recommendations > p { text-align: center; }
+  .recommendations-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    width: min(100%, 45rem);
+    margin: clamp(1.75rem, 4vw, 3rem) auto 1.25rem;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .recommendations-grid::-webkit-scrollbar { display: none; }
+  .recommendations-grid li { min-width: 0; scroll-snap-align: start; }
+  @media (prefers-reduced-motion: reduce) {
+    .recommendations-grid { scroll-behavior: auto; }
+  }
+  .recommendations-grid figure {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .75rem;
+    height: 100%;
+    margin: 0;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    text-align: center;
+  }
+  .recommendations-grid blockquote { margin: 0; color: #171717; font-size: clamp(1.15rem, 2.2vw, 1.5rem); line-height: 1.45; }
+  .recommendations-grid figcaption { color: var(--muted); font-weight: 700; }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+    margin: clamp(1.75rem, 4vw, 3rem) 0 0;
+    list-style: none;
+    padding: 0;
+  }
+  .work-card {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    min-height: 19rem;
+    padding: 0;
+    border: 0;
+    border-radius: .85rem;
+    background: transparent;
+    text-align: center;
+    perspective: 65rem;
+  }
+  .work-front, .work-back {
+    display: flex;
+    flex-direction: column;
+    grid-area: 1 / 1;
+    min-width: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    backface-visibility: hidden;
+    transition: transform 1000ms cubic-bezier(.22, .61, .36, 1);
+  }
+  .work-front {
+    position: relative;
+    justify-content: end;
+    padding: 1.2rem;
+    border: 0;
+    cursor: pointer;
+    background: #20203a;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .work-front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .work-front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgb(0 0 0 / .88)); }
+  .work-front span { position: relative; z-index: 1; }
+  .work-front, .work-back { text-align: left; }
+  .work-back { justify-content: center; gap: .75rem; padding: 1.25rem; border: 1px solid var(--line); background: #e9e9ed; color: var(--text); transform: rotateY(180deg); pointer-events: none; }
+  .work-back h3 { color: #171717; font-size: 1.2rem; line-height: 1.3; }
+  .work-period { color: var(--muted); font-size: .85rem; font-weight: 700; }
+  .work-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; visibility: hidden; }
+  .work-actions a { font-weight: 700; }
+  .work-close { padding: .15rem 0; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+  .work-front[aria-expanded="true"] { transform: rotateY(-180deg); }
+  .work-front[aria-expanded="true"] + .work-back { transform: rotateY(0); pointer-events: auto; }
+  .work-front[aria-expanded="true"] + .work-back .work-actions { visibility: visible; }
+  @media (hover: hover) and (pointer: fine) {
+    .work-card:hover .work-front { transform: rotateY(-180deg); }
+    .work-card:hover .work-back { transform: rotateY(0); pointer-events: auto; }
+    .work-card:hover .work-actions { visibility: visible; }
+    .work-card:hover .work-front[aria-expanded="false"] + .work-back .work-close { visibility: hidden; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .work-front, .work-back { transition: none; }
+  }
+  .contact-panel { padding-block: clamp(2.5rem, 6vw, 5rem); background: var(--pale); }
+  .contact-content { max-width: 36rem; }
+  .contact-content h2 { color: #171717; font-size: clamp(1.85rem, 4vw, 3rem); }
+  .contact-form { display: grid; gap: .5rem; margin-top: 1.5rem; }
+  .contact-form label { font-weight: 700; }
+  .contact-form input, .contact-form textarea {
+    width: 100%;
+    margin-bottom: .65rem;
+    padding: .65rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+  }
+  .contact-form textarea { resize: vertical; }
+  .contact-form button { justify-self: start; cursor: pointer; }
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-item { transition: opacity .55s ease, translate .55s ease; transition-delay: var(--reveal-delay, 0ms); }
+    .reveal-pending:not(:focus-within) { opacity: 0; translate: 0 .85rem; }
+    .reveal-item:focus-within { transition-delay: 0ms; }
+  }
+  @media (max-width: 52rem) {
+    .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 36rem) {
+    .work-grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,4 +1,4 @@
-﻿export const linkedIn = "https://mz.linkedin.com/in/evaristo-esteira-4b9764161";
+﻿export const linkedIn = "https://www.linkedin.com/in/evaristo-esteira-4b9764161/";
 
 export const activities = [
   {

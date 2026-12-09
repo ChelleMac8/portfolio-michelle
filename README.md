@@ -1,27 +1,16 @@
 ﻿# Evaristo Mário Esteira
 
-Portefólio profissional em Astro, TypeScript e CSS. O CV fornecido é a fonte principal do percurso, formação e contacto. As actividades complementares resumem publicações do LinkedIn.
+Site pessoal e mini blog em Astro. A página inicial apresenta o Evaristo e o seu trabalho. A navegação dá acesso às Ideias e aos Contactos.
 
-## Páginas
+## Publicar uma ideia
 
-- / — Apresentação e cargo actual.
-- /sobre/ — Perfil, competências e idiomas.
-- /experiencia/ — Experiência e responsabilidades.
-- /percurso-academico/ — Formação académica e profissional.
-- /contacto/ — Email, LinkedIn e localização geral.
-- /actividade/ — Actividades filtráveis, acessíveis a partir de Experiência.
-
-## Ficheiros principais
-
-- src/pages/ — Rotas do site.
-- src/layouts/ e src/components/ — Estrutura e componentes reutilizáveis.
-- src/data/cv.ts — Experiência, formação e contacto.
-- src/data/profile.ts — Actividades e ligação ao LinkedIn.
-- src/scripts/activity-filter.ts — Interacção do filtro.
-- src/styles/global.css — Identidade visual e estilos responsivos.
+1. Duplica `src/content/ideias/modelo.md` e dá ao ficheiro um nome como `trabalho-em-equipa.md`. O nome define o endereço `/ideias/trabalho-em-equipa/`.
+2. Preenche o título, o resumo, a data no formato `AAAA-MM-DD` e o texto em Markdown.
+3. Muda `draft: true` para `draft: false` quando o texto estiver pronto. O Astro inclui-o na próxima compilação. Actualiza o alojamento com essa compilação para publicar.
 
 ## Desenvolvimento
 
-Para mostrar a fotografia ao lado da apresentação, guarda o retrato em `src/assets/evaristo.jpg`. Também são aceites as extensões `.jpeg`, `.png`, `.webp` e `.avif`, com o mesmo nome base.
-
-No PowerShell, executa npm.cmd install e npm.cmd run dev. Usa npm.cmd run check para validar os tipos e npm.cmd run build para gerar o site estático em dist/.
+- `npm.cmd install` instala as dependências.
+- `npm.cmd run dev` abre a pré-visualização local.
+- `npm.cmd run check` verifica os tipos.
+- `npm.cmd run build` gera o site estático em `dist/`.

@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const posts = await getCollection("ideias", ({ data }) => !data.draft);
+posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const formatter = new Intl.DateTimeFormat("pt-MZ", { dateStyle: "long", timeZone: "UTC" });
+---
+<BaseLayout title="Ideias">
+  <section class="wrap section">
+    <h1>Ideias</h1>
+    {posts.length === 0 ? <p>Ainda não há publicações.</p> : (
+      <ul class="posts">
+        {posts.map(({ id, data }) => (
+          <li>
+            <time datetime={data.date.toISOString().slice(0, 10)}>{formatter.format(data.date)}</time>
+            {data.example && <span class="example"> · Texto fictício</span>}
+            <h2><a href={`/ideias/${id}/`}>{data.title}</a></h2>
+            <p>{data.description}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { margin-bottom: 1rem; }
+  .posts { list-style: none; padding: 0; max-width: 42rem; }
+  li { border-top: 1px solid var(--line); padding-block: 1.25rem; }
+  time, .example { color: var(--muted); font-size: .875rem; }
+</style>

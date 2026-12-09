@@ -1,0 +1,61 @@
+---
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("ideias", ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props { post: CollectionEntry<"ideias"> }
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date, cover, example } = post.data;
+const displayDate = new Intl.DateTimeFormat("pt-MZ", { dateStyle: "long", timeZone: "UTC" }).format(date);
+---
+<BaseLayout title={title} description={description}>
+  <article class="wrap section">
+    <header class="article-heading">
+      <a class="all-posts" href="/ideias/">Todas as ideias</a>
+      <p class="metadata">
+        {example && <span>Texto fictício · </span>}
+        <time datetime={date.toISOString().slice(0, 10)}>{displayDate}</time>
+      </p>
+      <h1>{title}</h1>
+      <p class="summary">{description}</p>
+    </header>
+    {cover && <img class="cover" src={cover.src} alt={cover.alt} fetchpriority="high" />}
+    <div class="article-body"><Content /></div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-heading, .article-body { max-width: 42rem; margin-inline: auto; }
+  .all-posts { display: inline-block; margin-bottom: 2rem; font-size: .875rem; }
+  .metadata { color: var(--muted); font-size: .875rem; }
+  h1 { margin-top: .6rem; line-height: 1.02; text-wrap: balance; }
+  .summary { margin-top: 1rem; color: var(--muted); font-size: 1.2rem; }
+  .cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2.35;
+    object-fit: cover;
+    margin-block: clamp(1.75rem, 5vw, 3rem);
+    filter: grayscale(1);
+    background: var(--pale);
+  }
+  .article-body {
+    margin-top: 2.5rem;
+    font: 1.2rem/1.75 Georgia, "Times New Roman", serif;
+    overflow-wrap: anywhere;
+  }
+  .article-body :global(p + p) { margin-top: 1em; }
+  .article-body :global(h2) {
+    margin-block: 1.8em .55em;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.45rem;
+  }
+  .article-body :global(img) { max-width: 100%; height: auto; }
+</style>
