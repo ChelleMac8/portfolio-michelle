@@ -1,11 +1,12 @@
 ﻿---
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description?: string; eyebrow?: string }
+const { title, description, eyebrow } = Astro.props;
 ---
 <header class="page-intro">
   <div class="wrap">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>
-    <p class="lead">{description}</p>
+    {description && <p class="lead">{description}</p>}
     <slot />
   </div>
 </header>

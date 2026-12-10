@@ -4,7 +4,9 @@ import { linkedIn } from "../data/profile";
 interface Props { label: string }
 const { label } = Astro.props;
 const links = [
+  { href: "/", label: "Início" },
   { href: "/experiencia/", label: "Experiência" },
+  { href: "/certificados/", label: "Certificados" },
   { href: "/ideias/", label: "Blog" },
   { href: linkedIn, label: "LinkedIn" },
   { href: "/contacto/", label: "Entre em contacto" },

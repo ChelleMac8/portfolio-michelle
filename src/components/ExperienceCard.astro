@@ -1,0 +1,112 @@
+---
+import type { experience } from "../data/cv";
+
+interface Props { role: (typeof experience)[number]; eager?: boolean }
+const { role, eager = false } = Astro.props;
+const photos = {
+  "hospital-central-maputo": { width: 1200, height: 630, position: "50% 77%", alt: "Fachada do Hospital Central de Maputo com o logótipo à entrada" },
+  "hospital-senhora-oliveira": { width: 1546, height: 1030, position: "50% 58%", alt: "Exterior do Hospital da Senhora da Oliveira" },
+  "instituto-nacional-saude": { width: 1170, height: 782, position: "50% 50%", alt: "Fachada do Instituto Nacional de Saúde" },
+};
+const { width, height, position, alt } = photos[role.organization];
+const current = "current" in role && role.current;
+---
+<article class="experience-card" aria-labelledby={`cargo-${role.start}`}>
+  <div class="card-main">
+    <div class="card-meta">
+      <time datetime={role.start}>{role.period}</time>
+      {current && <span class="current-label">Cargo actual</span>}
+    </div>
+    <h3 id={`cargo-${role.start}`}>{role.title}</h3>
+    <p class="institution">{role.institution}</p>
+    <p class="location">{role.city}, {role.country}</p>
+    <p class="role-summary">{role.summary}</p>
+  </div>
+  <figure class="institution-photo">
+    <img src={`/${role.organization}.jpg`} alt={alt} width={width} height={height}
+      style={{ objectPosition: position }} loading={eager ? "eager" : "lazy"} decoding="async" />
+  </figure>
+  <div class="card-details">
+    <h4>Competências</h4>
+    <ul class="skills" role="list">
+      {role.skills.map((skill) => <li>{skill}</li>)}
+    </ul>
+    <details>
+      <summary>Responsabilidades</summary>
+      <ul class="duties">
+        {role.duties.map((duty) => <li>{duty}</li>)}
+      </ul>
+    </details>
+  </div>
+</article>
+
+<style>
+  .experience-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .57fr);
+    gap: 1.1rem 1.5rem;
+    padding: clamp(1rem, 2.6vw, 1.8rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+    overflow-wrap: anywhere;
+  }
+  .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin-bottom: .65rem; }
+  .card-meta, .location { color: var(--muted); font-size: .875rem; }
+  .current-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .15rem .65rem;
+    border-radius: 2rem;
+    color: var(--heading);
+    background: var(--surface-info);
+    font-weight: 700;
+  }
+  .current-label::before { content: ""; flex: none; width: .43rem; height: .43rem; border-radius: 50%; background: var(--health); }
+  h3 { font-size: clamp(1.25rem, 2.25vw, 1.72rem); line-height: 1.22; }
+  .institution { margin-top: .65rem; font-weight: 700; }
+  .role-summary { margin-top: .7rem; }
+  .institution-photo {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    align-self: start;
+    aspect-ratio: 16 / 10;
+    border-radius: .65rem;
+    background: var(--surface);
+  }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .card-details { grid-column: 1 / -1; min-width: 0; }
+  h4 { margin: 0 0 .5rem; font-size: .9rem; }
+  .skills { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+  .skills li { padding: .25rem .65rem; border: 1px solid var(--primary); border-radius: .4rem; font-size: .86rem; }
+  details { margin-top: 1rem; border-top: 1px solid var(--line); }
+  summary {
+    display: flex;
+    min-height: 44px;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    list-style: none;
+    color: var(--primary);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:is(:hover, :active) { color: var(--primary-hover); }
+  summary::after { content: ""; width: .5rem; height: .5rem; margin: 0 .25rem .25rem; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }
+  details[open] summary::after { rotate: 225deg; margin-bottom: 0; }
+  .duties { margin: .15rem 0 0; padding-inline-start: 1.25rem; }
+  .duties li + li { margin-top: .35rem; }
+  @media (max-width: 39rem) {
+    .experience-card { grid-template-columns: minmax(0, 1fr); }
+    .institution-photo { aspect-ratio: 2 / 1; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    img { transition: transform var(--interaction-duration) ease; }
+    summary::after { transition: rotate var(--interaction-duration) ease; }
+    @media (hover: hover) {
+      .institution-photo:hover img { transform: scale(1.035); }
+    }
+  }
+</style>

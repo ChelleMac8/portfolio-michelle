@@ -1,0 +1,21 @@
+---
+import CertificateDates from "./CertificateDates.astro";
+import type { Certificate } from "../data/certificates";
+
+interface Props { certificate: Certificate }
+const { certificate } = Astro.props;
+const { id, title, issued, issuer, logo } = certificate;
+---
+<li class="credential-item">
+  <article class="credential-card" aria-labelledby={`credential-title-${id}`}>
+    {logo && (
+      <div class="credential-logo">
+        <img src={logo} alt={issuer} />
+      </div>
+    )}
+    <div class="credential-caption">
+      <h2 id={`credential-title-${id}`}>{title}</h2>
+      <CertificateDates {issued} />
+    </div>
+  </article>
+</li>

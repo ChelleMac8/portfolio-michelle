@@ -1,0 +1,13 @@
+---
+interface Props { issued: string }
+const { issued } = Astro.props;
+const precise = issued.length > 7;
+const date = new Date(`${precise ? issued : `${issued}-01`}T00:00:00Z`);
+const label = new Intl.DateTimeFormat("pt-MZ", {
+  ...(precise && { day: "numeric" }),
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(date);
+---
+<time class="credential-date" datetime={issued}>{label}</time>

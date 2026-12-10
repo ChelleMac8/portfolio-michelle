@@ -28,5 +28,7 @@ const formatter = new Intl.DateTimeFormat("pt-MZ", { dateStyle: "long", timeZone
   h1 { margin-bottom: 1rem; }
   .posts { list-style: none; padding: 0; max-width: 42rem; }
   li { border-top: 1px solid var(--line); padding-block: 1.25rem; }
+  h2 a { color: var(--heading); }
+  h2 a:is(:hover, :active) { color: var(--primary-hover); }
   time, .example { color: var(--muted); font-size: .875rem; }
 </style>

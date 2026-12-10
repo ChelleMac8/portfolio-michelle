@@ -7,6 +7,11 @@ export const experience = [
   {
     title: "Enfermeiro chefe adjunto do Serviço de Urgência de Adultos",
     start: "2026-01",
+    category: "Coordenação clínica",
+    city: "Maputo",
+    country: "Moçambique",
+    organization: "hospital-central-maputo",
+    current: true,
     skills: ["Liderança de equipa", "Qualidade e segurança", "Formação contínua"],
     institution: "Hospital Central de Maputo",
     period: "Desde Janeiro de 2026",
@@ -16,6 +21,10 @@ export const experience = [
   {
     title: "Enfermeiro de Urgência, Emergência e Reanimação",
     start: "2022-12",
+    category: "Enfermagem assistencial",
+    city: "Maputo",
+    country: "Moçambique",
+    organization: "hospital-central-maputo",
     skills: ["Triagem de Manchester", "Reanimação", "Suporte avançado de vida", "Gestão de turnos"],
     institution: "Hospital Central de Maputo",
     period: "Desde Dezembro de 2022",
@@ -25,6 +34,10 @@ export const experience = [
   {
     title: "Estágio em Enfermagem Geral",
     start: "2025-03",
+    category: "Estágio",
+    city: "Guimarães",
+    country: "Portugal",
+    organization: "hospital-senhora-oliveira",
     skills: ["Cuidados intensivos", "Trauma", "Monitorização hemodinâmica"],
     institution: "Hospital da Senhora da Oliveira · ULS Alto Ave, Guimarães",
     period: "Março a Maio de 2025",
@@ -34,6 +47,10 @@ export const experience = [
   {
     title: "Enfermeiro Geral · Vigilância de doenças respiratórias",
     start: "2022-06",
+    category: "Vigilância epidemiológica",
+    city: "Maputo",
+    country: "Moçambique",
+    organization: "instituto-nacional-saude",
     skills: ["Vigilância epidemiológica", "Registo clínico"],
     institution: "Instituto Nacional de Saúde · Centro de Saúde de Mavalane",
     period: "Junho de 2022 a Dezembro de 2023",
@@ -43,13 +60,17 @@ export const experience = [
   {
     title: "Enfermeiro do Serviço de Urologia",
     start: "2022-02",
+    category: "Enfermagem assistencial",
+    city: "Maputo",
+    country: "Moçambique",
+    organization: "hospital-central-maputo",
     skills: ["Cuidados perioperatórios", "Monitorização clínica"],
     institution: "Hospital Central de Maputo",
     period: "Fevereiro a Dezembro de 2022",
     summary: "Cuidados de enfermagem a utentes com condições renais e urinárias.",
     duties: ["Cuidados pré e pós-operatórios, monitorização clínica e administração de terapêutica."],
   },
-];
+] as const;
 
 export const education = [
   { title: "Curso Técnico de Enfermagem Geral", institution: "Instituto de Ciências de Saúde de Infulene", period: "Fevereiro de 2019 a Dezembro de 2021", start: "2019-02" },

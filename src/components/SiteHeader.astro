@@ -22,9 +22,8 @@ import { contact } from "../data/cv";
 
 <style>
   .site-header { background: transparent; border-bottom: 0; }
-  .site-header :global(a) { color: #000; text-decoration: none; }
-  .site-header :global(a:hover) { color: var(--ink); text-decoration: none; }
-  .site-header :global(a[aria-current="page"]) { text-decoration: none; }
+  .site-header :global(a) { display: inline-flex; align-items: center; min-height: 28px; }
+  .resource-bar a:hover { text-decoration-thickness: .12em; }
   .resource-bar { background: var(--pale); }
   .resources, .documents { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; }
   .resources { justify-content: space-between; padding-block: .65rem; font-size: .875rem; }
@@ -37,13 +36,18 @@ import { contact } from "../data/cv";
     justify-content: center;
     margin-block: .85rem;
     padding: .5rem clamp(.75rem, 3vw, 1.6rem);
-    border: 1px solid var(--ink);
+    border: 1px solid var(--primary);
     border-radius: 1.5rem;
-    background: var(--ink);
-    box-shadow: 0 0 .65rem rgb(0 0 0 / .1);
+    background: var(--primary);
   }
   .header-inner :global(a),
-  .header-inner :global(a[aria-current="page"]) { color: #fff; }
-  .header-inner :global(a:hover) { color: #c5ceff; }
-  .header-inner :global(a:focus-visible) { outline-color: #fff; }
+  .header-inner :global(a[aria-current="page"]) {
+    color: var(--surface);
+    text-decoration: none;
+  }
+  .header-inner :global(a:is(:hover, :active, [aria-current="page"])) {
+    background: var(--primary-hover);
+    border-radius: .25rem;
+  }
+  .header-inner :global(a:focus-visible) { outline-color: var(--surface); }
 </style>

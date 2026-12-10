@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import CertificateCard from "../components/CertificateCard.astro";
+import { certificates } from "../data/certificates";
+import "../styles/certificates.css";
+
+const title = "Certificados";
+---
+<BaseLayout {title}>
+  <div class="credential-page">
+    <PageIntro {title} />
+    <section class="credential-gallery" aria-label="Galeria de certificados">
+      <ul class="credential-grid" role="list">
+        {certificates.map((certificate) => <CertificateCard {certificate} />)}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
