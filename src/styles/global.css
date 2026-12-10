@@ -49,6 +49,13 @@ button:disabled, select:disabled, input:disabled, textarea:disabled {
   cursor: default;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .section-reveal {
+    transition: opacity .45s ease, transform .45s ease;
+  }
+  .section-reveal-pending:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
   :where(a, button, summary, input, textarea, select) {
     transition: color var(--interaction-duration) ease, background-color var(--interaction-duration) ease, border-color var(--interaction-duration) ease;
   }
@@ -350,8 +357,6 @@ details ul { margin: .35rem 0 0; padding-left: 1.3rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .career-slides { scroll-behavior: smooth; }
-  [data-reveal] { transition: opacity .45s ease, transform .45s ease; }
-  .reveal-pending:not(:focus-within) { opacity: 0; transform: translateY(12px); }
   .profile-link span { transition: transform .2s ease; }
   .profile-link:is(:hover, :focus-visible) span { transform: translateX(.3rem); }
 }
