@@ -1,34 +1,89 @@
 ---
-import { getCollection } from "astro:content";
+import { getBlogPosts } from "../../data/blog";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
-const posts = await getCollection("ideias", ({ data }) => !data.draft);
-posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const posts = await getBlogPosts();
 const formatter = new Intl.DateTimeFormat("pt-MZ", { dateStyle: "long", timeZone: "UTC" });
 ---
 <BaseLayout title="Ideias">
-  <section class="wrap section">
-    <h1>Ideias</h1>
-    {posts.length === 0 ? <p>Ainda não há publicações.</p> : (
-      <ul class="posts">
-        {posts.map(({ id, data }) => (
-          <li>
-            <time datetime={data.date.toISOString().slice(0, 10)}>{formatter.format(data.date)}</time>
-            {data.example && <span class="example"> · Texto fictício</span>}
-            <h2><a href={`/ideias/${id}/`}>{data.title}</a></h2>
-            <p>{data.description}</p>
-          </li>
-        ))}
-      </ul>
-    )}
-  </section>
+  <div class="wrap section blog">
+    <header class="blog-header">
+      <h1>Ideias</h1>
+    </header>
+    <section aria-labelledby="recent-posts">
+      <h2 id="recent-posts">Publicações recentes</h2>
+      {posts.length === 0 ? <p>Ainda não há publicações.</p> : (
+        <ul class="posts" role="list">
+          {posts.map(({ id, data }) => (
+            <li>
+              <details class="post">
+                <summary class="post-summary">
+                  <span class="post-title">{data.title}</span>
+                  <span class="post-meta">
+                    <time datetime={data.date.toISOString().slice(0, 10)}>{formatter.format(data.date)}</time>
+                    {data.example && <span> · Texto fictício</span>}
+                  </span>
+                  <span class="post-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class:list={["post-preview", { "post-with-cover": data.cover }]}>
+                  <div class="post-copy">
+                    <p>{data.description}</p>
+                    <a href={`/ideias/${id}/`} aria-label={`Ler artigo completo: ${data.title}`}>Ler artigo completo</a>
+                  </div>
+                  {data.cover && (
+                    <img class="post-cover" src={data.cover.src} alt={data.cover.alt}
+                      width="320" height="200" loading="lazy" decoding="async" />
+                  )}
+                </div>
+              </details>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-  h1 { margin-bottom: 1rem; }
-  .posts { list-style: none; padding: 0; max-width: 42rem; }
-  li { border-top: 1px solid var(--line); padding-block: 1.25rem; }
-  h2 a { color: var(--heading); }
-  h2 a:is(:hover, :active) { color: var(--primary-hover); }
-  time, .example { color: var(--muted); font-size: .875rem; }
+  .blog { max-width: 46rem; padding-block: clamp(1.5rem, 4vw, 2.75rem); }
+  .blog-header {
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1.25rem;
+    padding-bottom: .85rem;
+  }
+  .blog-header h1 { font-size: clamp(1.9rem, 5vw, 2.75rem); line-height: 1.1; letter-spacing: -.035em; }
+  h2 { margin-bottom: .6rem; font-size: 1.05rem; }
+  .posts { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+  .post { border-top: 1px solid var(--line); }
+  .post-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .15rem .8rem;
+    min-height: 44px;
+    padding: .7rem .35rem;
+    list-style: none;
+    cursor: pointer;
+  }
+  .post-summary::-webkit-details-marker { display: none; }
+  .post-title { color: var(--heading); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+  .post-meta { grid-column: 1; color: var(--muted-on-tint); font-size: .8rem; }
+  .post-chevron {
+    grid-area: 1 / 2 / span 2;
+    width: .5rem;
+    height: .5rem;
+    margin-inline-end: .25rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    color: var(--primary);
+    transform: translateY(-.12rem) rotate(45deg);
+  }
+  .post[open] .post-chevron { transform: translateY(.12rem) rotate(225deg); }
+  .post-summary:hover .post-title { color: var(--primary-hover); }
+  .post-preview { display: grid; gap: .75rem; padding: 0 .35rem .9rem; font-size: .9rem; }
+  .post-copy { display: grid; justify-items: start; align-content: start; gap: .4rem; overflow-wrap: anywhere; }
+  .post-cover { display: block; width: min(100%, 11rem); height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+  @media (min-width: 42rem) {
+    .post-with-cover { grid-template-columns: minmax(0, 1fr) 9rem; gap: 1rem; }
+  }
 </style>

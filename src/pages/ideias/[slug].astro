@@ -1,17 +1,18 @@
 ---
-import { getCollection, render } from "astro:content";
-import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import { getBlogPosts, renderSanityBody } from "../../data/blog";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("ideias", ({ data }) => !data.draft);
+  const posts = await getBlogPosts();
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
-interface Props { post: CollectionEntry<"ideias"> }
+interface Props { post: Awaited<ReturnType<typeof getBlogPosts>>[number] }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const Content = post.source === "markdown" ? (await render(post.entry)).Content : undefined;
+const html = post.source === "sanity" ? renderSanityBody(post.body) : "";
 const { title, description, date, cover, example } = post.data;
 const displayDate = new Intl.DateTimeFormat("pt-MZ", { dateStyle: "long", timeZone: "UTC" }).format(date);
 ---
@@ -27,7 +28,7 @@ const displayDate = new Intl.DateTimeFormat("pt-MZ", { dateStyle: "long", timeZo
       <p class="summary">{description}</p>
     </header>
     {cover && <img class="cover" src={cover.src} alt={cover.alt} fetchpriority="high" />}
-    <div class="article-body"><Content /></div>
+    <div class="article-body">{Content ? <Content /> : <Fragment set:html={html} />}</div>
   </article>
 </BaseLayout>
 

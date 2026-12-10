@@ -33,11 +33,10 @@ const { title, description = "Portefólio profissional de Evaristo Mário Esteir
             revealObserver.unobserve(entry.target);
           }
         }, { threshold: 0.12 });
-        const sections = document.querySelectorAll("main section, main > article, main .page-intro");
-        for (const section of sections) {
-          section.classList.add("section-reveal");
-          section.classList.add("section-reveal-pending");
-          revealObserver.observe(section);
+        const revealItems = document.querySelectorAll("main section:not([data-reveal-children]), main > article, main .page-intro, main [data-scroll-reveal]");
+        for (const item of revealItems) {
+          item.classList.add("section-reveal", "section-reveal-pending");
+          revealObserver.observe(item);
         }
       }
     </script>

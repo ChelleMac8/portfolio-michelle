@@ -2,6 +2,7 @@
 dist/
 # generated types
 .astro/
+/studio/.sanity/
 
 # dependencies
 node_modules/

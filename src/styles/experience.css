@@ -31,7 +31,6 @@
   grid-row: 1 / span 3;
   align-self: center;
   padding: 1.15rem .35rem;
-  border-radius: .9rem;
   background: var(--surface-info);
   text-align: center;
 }
@@ -40,12 +39,25 @@
 .career-stats div:nth-child(n + 3) { border-block-start: 1px solid var(--line); }
 .career-stats div:nth-child(odd) { border-inline-start: 0; }
 .career-stats dt { font-size: clamp(.73rem, 1.45vw, .9rem); font-weight: 500; }
-.career-stats dd { color: var(--primary); font: 800 clamp(1.65rem, 3.6vw, 2.55rem)/1 var(--font-heading); }
+.career-stats dd { color: var(--primary-hover); font: 800 clamp(1.9rem, 4.2vw, 3rem)/1 var(--font-heading); }
 .career-content { padding-block: clamp(1.5rem, 4vw, 3rem); }
 .career-content .timeline-heading { margin-bottom: 1.25rem; }
 .career-content .timeline-heading h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
 .career-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem 1rem; margin-top: 1rem; }
 .career-filters label { display: grid; gap: .25rem; min-width: 0; font-size: .875rem; font-weight: 700; }
+.career-select { position: relative; justify-self: start; max-width: 100%; }
+.career-select::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(50% - .25rem);
+  inset-inline-end: .7rem;
+  width: .4rem;
+  height: .4rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
 .career-filters :is(select, button) {
   min-height: 44px;
   width: 100%;
@@ -56,6 +68,7 @@
   background: var(--surface);
   font: inherit;
 }
+.career-filters select { appearance: none; padding-inline-end: 1.7rem; }
 .career-filters button { width: auto; color: var(--primary); font-size: .875rem; font-weight: 650; }
 .career-filters :is(select, button):not(:disabled) { cursor: pointer; }
 .career-filters :is(select, button):disabled { color: var(--muted-on-tint); background: var(--pale); border-color: var(--line); }
@@ -110,8 +123,4 @@
 }
 @media (max-width: 32rem) {
   .career-filters label { flex: 1 1 100%; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .timeline-item.entering:not(:focus-within) { animation: career-arrival var(--interaction-duration) ease-out; }
-  @keyframes career-arrival { from { opacity: .7; transform: translateY(.4rem); } }
 }

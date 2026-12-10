@@ -55,7 +55,7 @@ if (filters && navigation && status) {
     const count = cards.length - hiddenStarts.size;
     navigation.hidden = count === 0;
     status.textContent = count === 0
-      ? "Não encontrei experiências minhas que correspondam aos filtros seleccionados."
+      ? "Nenhuma experiência corresponde aos filtros seleccionados."
       : "";
   };
 
@@ -68,14 +68,3 @@ if (filters && navigation && status) {
 
 window.addEventListener("hashchange", updateCurrentLink);
 updateCurrentLink();
-
-if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add("entering");
-      observer.unobserve(entry.target);
-    }
-  });
-  for (const card of cards) observer.observe(card);
-}

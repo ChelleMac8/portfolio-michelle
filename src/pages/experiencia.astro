@@ -6,38 +6,9 @@ import { experience } from "../data/cv";
 import { certificates } from "../data/certificates";
 import "../styles/experience.css";
 
-const title = "A minha experiência profissional";
-const description = "Trabalho em enfermagem de urgência, emergência e reanimação. Tenho experiência em urologia e vigilância de doenças respiratórias em Moçambique e realizei um estágio em Urgência e Medicina Intensiva em Portugal.";
-const firstPersonCopy: Record<(typeof experience)[number]["start"], { title: string; summary: string; duties: readonly string[] }> = {
-  "2026-01": {
-    title: "Exerço o cargo de enfermeiro chefe adjunto do Serviço de Urgência de Adultos",
-    summary: "Coordeno diariamente as equipas do serviço e acompanho a qualidade e a segurança dos cuidados.",
-    duties: ["Apoio à implementação de protocolos e acompanho os indicadores do serviço.", "Faço a gestão dos stocks, apoio à formação contínua e coordeno planos de contingência."],
-  },
-  "2022-12": {
-    title: "Trabalho como enfermeiro de Urgência, Emergência e Reanimação",
-    summary: "Faço a gestão dos turnos e lidero uma equipa multidisciplinar com mais de 30 profissionais.",
-    duties: ["Realizo a triagem de Manchester, presto cuidados a doentes politraumatizados e faço a preparação pré-operatória de urgência.", "Monitorizo parâmetros hemodinâmicos, realizo electrocardiogramas e presto cuidados a doentes com ventilação invasiva e não invasiva."],
-  },
-  "2025-03": {
-    title: "Realizei um estágio em Enfermagem Geral",
-    summary: "Realizei estágio nos serviços de Urgência e Medicina Intensiva, em Portugal.",
-    duties: ["Prestei cuidados a doentes críticos e participei na triagem informatizada.", "Registei os cuidados no sistema clínico SClínico."],
-  },
-  "2022-06": {
-    title: "Participei como enfermeiro na vigilância de doenças respiratórias",
-    summary: "Participei no projecto Pan Respiratory Disease Surveillance num posto sentinela.",
-    duties: ["Identifiquei participantes, apoiei a recolha de amostras e registei dados na plataforma AfyaData."],
-  },
-  "2022-02": {
-    title: "Trabalhei como enfermeiro no Serviço de Urologia",
-    summary: "Prestei cuidados de enfermagem a utentes com condições renais e urinárias.",
-    duties: ["Prestei cuidados pré e pós-operatórios, monitorizei o estado clínico e administrei terapêutica."],
-  },
-};
-const roles = [...experience]
-  .sort((a, b) => b.start.localeCompare(a.start))
-  .map((role) => ({ ...role, ...firstPersonCopy[role.start] }));
+const title = "Experiência profissional";
+const description = "Tenho experiência em enfermagem de urgência, emergência e reanimação, urologia e vigilância de doenças respiratórias em Moçambique. Em Portugal, fiz um estágio em Urgência e Medicina Intensiva.";
+const roles = [...experience].sort((a, b) => b.start.localeCompare(a.start));
 const countries = [...new Set(experience.map(({ country }) => country))];
 const categories = [...new Set(experience.map(({ category }) => category))];
 const organizations = new Set(experience.map(({ organization }) => organization));
@@ -46,36 +17,40 @@ const certificateCount = certificates.length;
 <BaseLayout {title} {description}>
   <div class="career-page">
     <PageIntro {title} {description}>
-      <dl class="career-stats" aria-label="O meu percurso em números">
-        <div><dt>As minhas experiências</dt><dd data-count-up={roles.length}>{roles.length}</dd></div>
-        <div><dt>Instituições onde trabalhei</dt><dd data-count-up={organizations.size}>{organizations.size}</dd></div>
-        <div><dt>Países onde trabalhei</dt><dd data-count-up={countries.length}>{countries.length}</dd></div>
-        <div><dt>Certificados que obtive</dt><dd data-count-up={certificateCount}>{certificateCount}</dd></div>
+      <dl class="career-stats" aria-label="Percurso profissional em números">
+        <div><dt>Experiências</dt><dd data-count-up={roles.length}>{roles.length}</dd></div>
+        <div><dt>Instituições</dt><dd data-count-up={organizations.size}>{organizations.size}</dd></div>
+        <div><dt>Países</dt><dd data-count-up={countries.length}>{countries.length}</dd></div>
+        <div><dt>Certificados</dt><dd data-count-up={certificateCount}>{certificateCount}</dd></div>
       </dl>
     </PageIntro>
-    <section class="career-container career-content" aria-labelledby="percurso-profissional">
-      <div class="timeline-heading">
-      <h2 id="percurso-profissional">O meu percurso profissional</h2>
-      <form class="career-filters" aria-label="Filtrar as minhas experiências" data-career-filters hidden>
-        <label>País em que trabalhei
+    <section class="career-container career-content" aria-labelledby="percurso-profissional" data-reveal-children>
+      <div class="timeline-heading" data-scroll-reveal>
+      <h2 id="percurso-profissional">Percurso profissional</h2>
+      <form class="career-filters" aria-label="Filtrar experiências profissionais" data-career-filters hidden>
+        <label>País
+          <span class="career-select">
             <select name="country" aria-controls="experience-list">
-            <option value="">Todos os países em que trabalhei</option>
+              <option value="">Todos os países</option>
               {countries.map((country) => <option value={country}>{country}</option>)}
             </select>
-          </label>
-        <label>Área em que trabalhei
+          </span>
+        </label>
+        <label>Área
+          <span class="career-select">
             <select name="category" aria-controls="experience-list">
-            <option value="">Todas as áreas em que trabalhei</option>
+              <option value="">Todas as áreas</option>
               {categories.map((category) => <option value={category}>{category}</option>)}
             </select>
-          </label>
-        <button type="reset">Limpar os meus filtros</button>
+          </span>
+        </label>
+        <button type="reset">Limpar filtros</button>
         </form>
         <p class="career-status" role="status" data-career-status></p>
       </div>
       <div class="career-grid">
         <nav class="career-nav" aria-label="Navegação cronológica" data-career-nav>
-          <p>Na minha linha do tempo</p>
+          <p>Linha do tempo</p>
           <ul role="list">
             {roles.map((role) => (
               <li data-career-link={role.start}>
@@ -87,9 +62,9 @@ const certificateCount = certificates.length;
             ))}
           </ul>
         </nav>
-        <ol class="experience-timeline" id="experience-list" aria-label="As minhas experiências, por ordem decrescente de início" role="list">
+        <ol class="experience-timeline" id="experience-list" aria-label="Experiências profissionais, por ordem decrescente de início" role="list">
           {roles.map((role, index) => (
-            <li class="timeline-item" id={`experiencia-${role.start}`} tabindex="-1"
+            <li class="timeline-item" id={`experiencia-${role.start}`} tabindex="-1" data-scroll-reveal
               data-start={role.start} data-country={role.country} data-category={role.category}>
               <ExperienceCard {role} eager={index === 0} />
             </li>
