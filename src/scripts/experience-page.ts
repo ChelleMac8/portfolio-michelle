@@ -6,6 +6,28 @@ const navigation = document.querySelector<HTMLElement>("[data-career-nav]");
 const links = [...document.querySelectorAll<HTMLElement>("[data-career-link]")];
 const status = document.querySelector<HTMLElement>("[data-career-status]");
 
+const counters = [...document.querySelectorAll<HTMLElement>("[data-count-up]")];
+if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const counterObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue;
+      const counter = entry.target;
+      const target = Number(counter.dataset.countUp);
+      if (!Number.isInteger(target) || target < 0) continue;
+      counterObserver.unobserve(counter);
+      const duration = 1200;
+      const start = performance.now();
+      const update = (now: number) => {
+        const progress = Math.min((now - start) / duration, 1);
+        counter.textContent = String(Math.round(target * progress));
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    }
+  });
+  for (const counter of counters) counterObserver.observe(counter);
+}
+
 function updateCurrentLink() {
   for (const item of links) {
     const link = item.querySelector("a");
@@ -33,8 +55,8 @@ if (filters && navigation && status) {
     const count = cards.length - hiddenStarts.size;
     navigation.hidden = count === 0;
     status.textContent = count === 0
-      ? "Nenhuma experiência corresponde aos filtros seleccionados."
-      : count === 1 ? "1 experiência apresentada." : `${count} experiências apresentadas.`;
+      ? "Não encontrei experiências minhas que correspondam aos filtros seleccionados."
+      : "";
   };
 
   filters.hidden = false;

@@ -23,20 +23,10 @@
   line-height: 1.06;
   text-wrap: balance;
 }
-.career-page .page-intro :is(h1, .lead), .career-page .intro-actions { grid-column: 1; }
-.career-page .intro-actions { margin-top: 1.25rem; }
-.career-page .pdf-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .85rem;
-  min-height: 44px;
-  padding: .55rem .9rem;
-  border-radius: .55rem;
-}
-.career-page .pdf-link span { font-size: 1.2em; }
+.career-page .page-intro :is(h1, .lead) { grid-column: 1; }
 .career-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-column: 2;
   grid-row: 1 / span 3;
   align-self: center;
@@ -46,7 +36,9 @@
   text-align: center;
 }
 .career-stats div { display: flex; flex-direction: column-reverse; gap: .25rem; padding: .25rem .15rem; }
-.career-stats div + div { border-inline-start: 1px solid var(--line); }
+.career-stats div:nth-child(even) { border-inline-start: 1px solid var(--line); }
+.career-stats div:nth-child(n + 3) { border-block-start: 1px solid var(--line); }
+.career-stats div:nth-child(odd) { border-inline-start: 0; }
 .career-stats dt { font-size: clamp(.73rem, 1.45vw, .9rem); font-weight: 500; }
 .career-stats dd { color: var(--primary); font: 800 clamp(1.65rem, 3.6vw, 2.55rem)/1 var(--font-heading); }
 .career-content { padding-block: clamp(1.5rem, 4vw, 3rem); }

@@ -1,6 +1,6 @@
 ﻿# Evaristo Mário Esteira
 
-Site pessoal e mini blog em Astro. A página inicial apresenta o Evaristo e o seu trabalho. A navegação dá acesso às Ideias e aos Contactos.
+Site pessoal e mini blog em Astro. A página inicial apresenta o Evaristo e o seu trabalho. A navegação dá acesso à experiência profissional, aos certificados e às ideias.
 
 ## Publicar uma ideia
 
